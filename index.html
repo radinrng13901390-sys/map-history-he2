@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقایسه ایران قاجار و ایران کنونی</title>
+
+<style>
+body{
+    margin:0;
+    padding:20px;
+    background:#f0f0f0;
+    font-family:Tahoma, Arial, sans-serif;
+    text-align:center;
+}
+
+h1{
+    color:#0066cc;
+}
+
+.container{
+    position:relative;
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    overflow:hidden;
+    border:4px solid #333;
+    border-radius:12px;
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+.container img{
+    width:100%;
+    display:block;
+    user-select:none;
+    pointer-events:none;
+}
+
+.after{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    clip-path:inset(0 50% 0 0);
+}
+
+.slider{
+    position:absolute;
+    top:0;
+    left:50%;
+    width:4px;
+    height:100%;
+    background:white;
+    z-index:100;
+    cursor:ew-resize;
+    box-shadow:0 0 10px rgba(0,0,0,0.8);
+}
+
+.slider::before{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:50px;
+    height:50px;
+    background:white;
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+
+.slider::after{
+    content:"◀ ▶";
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:18px;
+    color:black;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>مقایسه ایران کنونی و ایران قاجار</h1>
+<p>دایره وسط را بکشید</p>
+
+<div class="container" id="a">
+
+    <!-- تصویر زیر -->
+    <img src="image.png" alt="ایران کنونی">
+
+    <!-- تصویر رو -->
+    <div class="after" id="b">
+        <img src="Capture.PNG" alt="ایران قاجار">
+    </div>
+
+    <!-- اسلایدر -->
+    <div class="slider" id="c"></div>
+
+</div>
+
+<script>
+
+const a = document.getElementById("a");
+const b = document.getElementById("b");
+const c = document.getElementById("c");
+
+let d = false;
+
+function e(f){
+
+    const g = a.getBoundingClientRect();
+
+    let h = ((f - g.left) / g.width) * 100;
+
+    if(h < 0){
+        h = 0;
+    }
+
+    if(h > 100){
+        h = 100;
+    }
+
+    b.style.clipPath = `inset(0 0 0 ${h}%)`;
+
+    c.style.left = h + "%";
+}
+
+a.addEventListener("mousedown", function(f){
+    d = true;
+    e(f.clientX);
+});
+
+window.addEventListener("mouseup", function(){
+    d = false;
+});
+
+window.addEventListener("mousemove", function(f){
+    if(d){
+        e(f.clientX);
+    }
+});
+
+a.addEventListener("touchstart", function(f){
+    d = true;
+    e(f.touches[0].clientX);
+});
+
+window.addEventListener("touchend", function(){
+    d = false;
+});
+
+window.addEventListener("touchmove", function(f){
+    if(d){
+        e(f.touches[0].clientX);
+    }
+});
+
+</script>
+
+</body>
+</html>
